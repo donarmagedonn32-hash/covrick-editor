@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COVRICK-EDITOR</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>COVRICK-EDITOR</h1>
+    </header>
+
+    <main>
+        <div class="upload-section">
+            <input type="file" id="imageInput" accept="image/*">
+            <div class="cropper-container" style="display: none;">
+                <img id="imageToCrop" src="" alt="Picture">
+            </div>
+            
+            <div class="controls" style="display: none;">
+                <label>
+                    Яркость: <span id="brightnessVal">0</span>
+                    <input type="range" id="brightness" min="-100" max="100" value="0">
+                </label>
+                <label>
+                    Контраст: <span id="contrastVal">0</span>
+                    <input type="range" id="contrast" min="-100" max="100" value="0">
+                </label>
+                <button id="processBtn">Сгенерировать макет</button>
+
+                <div class="ai-tools">
+                    <label style="font-size: 12px; font-weight: normal; color: #555;">
+                        API Ключ Gemini (вставь 1 раз, он сохранится):
+                        <input type="password" id="geminiApiKey" placeholder="AIzaSy...">
+                    </label>
+                    <button id="aiEnhanceBtn">✨ Добавить детали через ИИ</button>
+                    <p id="aiStatus">ИИ анализирует картинку...</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="result-section" style="display: none;">
+            <h2>Эскиз 32x32</h2>
+            
+            <div class="editor-tools">
+                <p><strong>Ручной редактор:</strong> выберите цвет и кликните по пикселю</p>
+                <div id="paletteContainer" class="palette-container"></div>
+                <button id="undoBtn" disabled>↩ Отменить (Шаг назад)</button>
+            </div>
+
+            <canvas id="previewCanvas" width="512" height="512"></canvas>
+            <br>
+            <button id="downloadPdfBtn">Скачать инструкцию PDF</button>
+        </div>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
